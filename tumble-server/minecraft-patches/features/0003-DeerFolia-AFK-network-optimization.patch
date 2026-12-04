@@ -229,7 +229,7 @@ index 03b4614473addb5777434657a51e4865992d7e23..9df05fd01e85ea7a88ff3663d26229d1
                              ChunkMap.this.level.debugSynchronizers().registerEntity(this.entity);
                          }
 diff --git a/net/minecraft/server/level/ServerPlayer.java b/net/minecraft/server/level/ServerPlayer.java
-index d210e14ac9e94c3c16d4189c3d3179e8b5121cdb..11b96ecf8a081dc3b18fef8efa499dccfb18ace6 100644
+index f227cd1fa6973672d3017203f85e004bd5f57e3a..f81ae7f559a95b19044794cfc6de129c88a82c38 100644
 --- a/net/minecraft/server/level/ServerPlayer.java
 +++ b/net/minecraft/server/level/ServerPlayer.java
 @@ -845,6 +845,7 @@ public class ServerPlayer extends Player implements ca.spottedleaf.moonrise.patc
@@ -282,7 +282,7 @@ index 196c01fe5f200ed57e6f23e0939cac616305571a..452be413d4ef790ad693756a6f7cf3fd
          int maxBatchSize = Mth.floor(this.batchQuota);
          List<LevelChunk> chunks;
 diff --git a/net/minecraft/server/network/ServerGamePacketListenerImpl.java b/net/minecraft/server/network/ServerGamePacketListenerImpl.java
-index 6a9d84cc53e51ad93dbd8634f4b36ee2d03569f2..4b8da8340556d03e51bb754c5ce5ef6f7307fae5 100644
+index 67ebd25d7d3a6950d3359d26958b58781ad2e2f3..32c1d80421e8d2f43c117277b1f527c2ec09d68a 100644
 --- a/net/minecraft/server/network/ServerGamePacketListenerImpl.java
 +++ b/net/minecraft/server/network/ServerGamePacketListenerImpl.java
 @@ -538,7 +538,10 @@ public class ServerGamePacketListenerImpl
@@ -324,7 +324,7 @@ index 6a9d84cc53e51ad93dbd8634f4b36ee2d03569f2..4b8da8340556d03e51bb754c5ce5ef6f
              Entity vehicle = this.player.getRootVehicle();
              // Paper start - Don't allow vehicle movement from players while teleporting
              if (this.awaitingPositionFromClient != null || this.player.isImmobile() || vehicle.isRemoved()) {
-@@ -1584,6 +1598,16 @@ public class ServerGamePacketListenerImpl
+@@ -1614,6 +1628,16 @@ public class ServerGamePacketListenerImpl
                  this.receivedPositionThisTick = true;
              }
  
@@ -341,7 +341,7 @@ index 6a9d84cc53e51ad93dbd8634f4b36ee2d03569f2..4b8da8340556d03e51bb754c5ce5ef6f
              if (!this.player.wonGame && !this.player.isImmobile()) { // CraftBukkit
                  if (this.tickCount == 0) {
                      this.resetPosition();
-@@ -2569,6 +2593,7 @@ public class ServerGamePacketListenerImpl
+@@ -2601,6 +2625,7 @@ public class ServerGamePacketListenerImpl
      @Override
      public void onDisconnect(final DisconnectionDetails details) {
          if (!this.waitingForSwitchToConfig) carpet.script.external.ScarpetRuntime.onLeave(this.player, details.reason());
@@ -349,7 +349,7 @@ index 6a9d84cc53e51ad93dbd8634f4b36ee2d03569f2..4b8da8340556d03e51bb754c5ce5ef6f
          LOGGER.info("{} lost connection: {}", this.player.getPlainTextName(), details.reason().getString());
          // Paper start - Fix kick event leave message not being sent
          final net.kyori.adventure.text.Component quitMessage = details.quitMessage().map(io.papermc.paper.adventure.PaperAdventure::asAdventure).orElse(null);
-@@ -2713,6 +2738,7 @@ public class ServerGamePacketListenerImpl
+@@ -2745,6 +2770,7 @@ public class ServerGamePacketListenerImpl
              return;
          }
          // CraftBukkit end
@@ -357,7 +357,7 @@ index 6a9d84cc53e51ad93dbd8634f4b36ee2d03569f2..4b8da8340556d03e51bb754c5ce5ef6f
          Optional<LastSeenMessages> unpackedLastSeen = this.unpackAndApplyLastSeen(packet.lastSeenMessages());
          if (!unpackedLastSeen.isEmpty()) {
              this.tryHandleChat(packet.message(), false, () -> {
-@@ -2737,6 +2763,7 @@ public class ServerGamePacketListenerImpl
+@@ -2769,6 +2795,7 @@ public class ServerGamePacketListenerImpl
  
      @Override
      public void handleChatCommand(final ServerboundChatCommandPacket packet) {
@@ -365,7 +365,7 @@ index 6a9d84cc53e51ad93dbd8634f4b36ee2d03569f2..4b8da8340556d03e51bb754c5ce5ef6f
          this.tryHandleChat(packet.command(), true, () -> {
              // CraftBukkit start - SPIGOT-7346: Prevent disconnected players from executing commands
              if (this.player.hasDisconnected()) {
-@@ -2776,6 +2803,7 @@ public class ServerGamePacketListenerImpl
+@@ -2808,6 +2835,7 @@ public class ServerGamePacketListenerImpl
  
      @Override
      public void handleSignedChatCommand(final ServerboundChatCommandSignedPacket packet) {
@@ -374,7 +374,7 @@ index 6a9d84cc53e51ad93dbd8634f4b36ee2d03569f2..4b8da8340556d03e51bb754c5ce5ef6f
          if (!unpackedLastSeen.isEmpty()) {
              this.tryHandleChat(packet.command(), true, () -> {
 diff --git a/net/minecraft/server/players/PlayerList.java b/net/minecraft/server/players/PlayerList.java
-index b927d81414980f80c3e498d9989d16c2f23880a6..c2078ddbf128d32af9ac20cb6fbbc2fc2e2f53dd 100644
+index 206aa36285c0eff70dc8eab93231abaf0aa8ec2b..314ebfcc5c5ea334e533cbdf2a680f9d05726108 100644
 --- a/net/minecraft/server/players/PlayerList.java
 +++ b/net/minecraft/server/players/PlayerList.java
 @@ -374,6 +374,7 @@ public abstract class PlayerList {

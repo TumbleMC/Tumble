@@ -6,7 +6,7 @@ Subject: [PATCH] Add Keep Vanilla Stronghold Rings when DeerFolia
 
 
 diff --git a/net/minecraft/world/level/chunk/ChunkGeneratorStructureState.java b/net/minecraft/world/level/chunk/ChunkGeneratorStructureState.java
-index 7b1f0b18ccd0bd5e2fd3fb4d6be23005ec893f87..e3966b0840f17bc2131769bf609aace635507b42 100644
+index 22d5c5fe3f41b8c7b210f4f67a5d00bdc10808c6..3aeb73262ccab078b984bca5c63dbed66699d3d2 100644
 --- a/net/minecraft/world/level/chunk/ChunkGeneratorStructureState.java
 +++ b/net/minecraft/world/level/chunk/ChunkGeneratorStructureState.java
 @@ -81,23 +81,30 @@ public class ChunkGeneratorStructureState {

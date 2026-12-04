@@ -65,10 +65,10 @@ index 0000000000000000000000000000000000000000..5da3ef09efd2692e66f39732303c0113
 +}
 \ No newline at end of file
 diff --git a/src/main/resources/assets/lophine/lang/en_us.json b/src/main/resources/assets/lophine/lang/en_us.json
-index 9c315e0e1bcc55099fb229947844142f5cf6fc02..2eb0c0e2870c34c65a24ddfd8fa931a6dafb147b 100644
+index 07c8b56d0d692a3478df03decb5c718f71dcb53d..e9ec0d5b631012eaf51a74d8329ffa8a8bbf8a90 100644
 --- a/src/main/resources/assets/lophine/lang/en_us.json
 +++ b/src/main/resources/assets/lophine/lang/en_us.json
-@@ -1609,6 +1609,16 @@
+@@ -1643,6 +1643,16 @@
    "tumble.function.anvil.allow_incompatible_enchants.comment": "Allows applying enchantments together that are normally incompatible.\nFor example, protection and fire protection or fortune and silk touch.",
    "tumble.function.anvil.replace_incompatible_enchants.comment": "When applying enchantments together that are incompatible,\ninstead of using the enchantment in the base item,\nthe enchantment will be replaced by the enchantment on the secondary item.",
    "tumble.misc.update_check.enable_update_check.comment": "Set whether check new version when /version is performed.",
@@ -86,10 +86,10 @@ index 9c315e0e1bcc55099fb229947844142f5cf6fc02..2eb0c0e2870c34c65a24ddfd8fa931a6
    "vanilla.command.save-all.refactor.already": "Server is already in saving! Please wait...",
    "vanilla.command.save-all.refactor.failure": "At least one region failed to save!",
 diff --git a/src/main/resources/assets/lophine/lang/zh_cn.json b/src/main/resources/assets/lophine/lang/zh_cn.json
-index 540aebc87893a175b8af5a2e3d658b88269a0135..b7bc5d9e134a8280c9c29f5b41447081e4d5453e 100644
+index 8b4dd1b1df79d8bed706c9f5241c0e9b0a00625a..78a40835b98fbe6d4a2c12ac25ef41a0dcb503f9 100644
 --- a/src/main/resources/assets/lophine/lang/zh_cn.json
 +++ b/src/main/resources/assets/lophine/lang/zh_cn.json
-@@ -1609,6 +1609,16 @@
+@@ -1643,6 +1643,16 @@
    "tumble.function.anvil.allow_incompatible_enchants.comment": "允许同时附上通常互不兼容的附魔。\n例如：保护与火焰保护，或时运与精准采集。",
    "tumble.function.anvil.replace_incompatible_enchants.comment": "当合并互不兼容的附魔时，\n不再保留物品上原有的附魔，\n而是用第二格物品上的附魔进行替换。",
    "tumble.misc.update_check.enable_update_check.comment": "设置输入/version时是否检测新版本.",
