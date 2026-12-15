@@ -22,7 +22,7 @@ index 0000000000000000000000000000000000000000..d66f4353424769df09591e9453f3cf66
 +    public static boolean enabled = false;
 +}
 diff --git a/src/main/resources/assets/lophine/lang/en_us.json b/src/main/resources/assets/lophine/lang/en_us.json
-index d5164d5acbc3a0cb8cedec361601d7b9a168c88e..7a49c825b676a00179f92cf6657486a862ebee36 100644
+index 5237881d2a9c2a53c57551dcdfa47bed1162b3cf..b308823a893b3a22eaed75f9e9ac718f856df0a2 100644
 --- a/src/main/resources/assets/lophine/lang/en_us.json
 +++ b/src/main/resources/assets/lophine/lang/en_us.json
 @@ -1692,6 +1692,8 @@

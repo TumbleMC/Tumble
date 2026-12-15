@@ -282,7 +282,7 @@ index 196c01fe5f200ed57e6f23e0939cac616305571a..452be413d4ef790ad693756a6f7cf3fd
          int maxBatchSize = Mth.floor(this.batchQuota);
          List<LevelChunk> chunks;
 diff --git a/net/minecraft/server/network/ServerGamePacketListenerImpl.java b/net/minecraft/server/network/ServerGamePacketListenerImpl.java
-index 67ebd25d7d3a6950d3359d26958b58781ad2e2f3..32c1d80421e8d2f43c117277b1f527c2ec09d68a 100644
+index 5c4e770851b162721efd58bc0db1d3d641b226c7..495f96e077a0e09bdd6f8717975e3e51f4d14dff 100644
 --- a/net/minecraft/server/network/ServerGamePacketListenerImpl.java
 +++ b/net/minecraft/server/network/ServerGamePacketListenerImpl.java
 @@ -538,7 +538,10 @@ public class ServerGamePacketListenerImpl
@@ -348,8 +348,8 @@ index 67ebd25d7d3a6950d3359d26958b58781ad2e2f3..32c1d80421e8d2f43c117277b1f527c2
 +        cn.lunadeer.mc.deerfolia.afknetwork.AfkNetworkManager.onDisconnect(this.player); // DeerFolia - AFK network optimization //Tumble
          LOGGER.info("{} lost connection: {}", this.player.getPlainTextName(), details.reason().getString());
          // Paper start - Fix kick event leave message not being sent
-         final net.kyori.adventure.text.Component quitMessage = details.quitMessage().map(io.papermc.paper.adventure.PaperAdventure::asAdventure).orElse(null);
-@@ -2745,6 +2770,7 @@ public class ServerGamePacketListenerImpl
+         if (!this.waitingForSwitchToConfig) this.removePlayerFromWorld(details); // Paper - Don't remove player twice when disconnected during config switch
+@@ -2756,6 +2781,7 @@ public class ServerGamePacketListenerImpl
              return;
          }
          // CraftBukkit end
@@ -357,7 +357,7 @@ index 67ebd25d7d3a6950d3359d26958b58781ad2e2f3..32c1d80421e8d2f43c117277b1f527c2
          Optional<LastSeenMessages> unpackedLastSeen = this.unpackAndApplyLastSeen(packet.lastSeenMessages());
          if (!unpackedLastSeen.isEmpty()) {
              this.tryHandleChat(packet.message(), false, () -> {
-@@ -2769,6 +2795,7 @@ public class ServerGamePacketListenerImpl
+@@ -2780,6 +2806,7 @@ public class ServerGamePacketListenerImpl
  
      @Override
      public void handleChatCommand(final ServerboundChatCommandPacket packet) {
@@ -365,7 +365,7 @@ index 67ebd25d7d3a6950d3359d26958b58781ad2e2f3..32c1d80421e8d2f43c117277b1f527c2
          this.tryHandleChat(packet.command(), true, () -> {
              // CraftBukkit start - SPIGOT-7346: Prevent disconnected players from executing commands
              if (this.player.hasDisconnected()) {
-@@ -2808,6 +2835,7 @@ public class ServerGamePacketListenerImpl
+@@ -2819,6 +2846,7 @@ public class ServerGamePacketListenerImpl
  
      @Override
      public void handleSignedChatCommand(final ServerboundChatCommandSignedPacket packet) {
@@ -374,7 +374,7 @@ index 67ebd25d7d3a6950d3359d26958b58781ad2e2f3..32c1d80421e8d2f43c117277b1f527c2
          if (!unpackedLastSeen.isEmpty()) {
              this.tryHandleChat(packet.command(), true, () -> {
 diff --git a/net/minecraft/server/players/PlayerList.java b/net/minecraft/server/players/PlayerList.java
-index 206aa36285c0eff70dc8eab93231abaf0aa8ec2b..314ebfcc5c5ea334e533cbdf2a680f9d05726108 100644
+index a434a0274497e6c64badee18a307f4988a285936..3ec98f3d160d767b03e05f0bea45288c021d2b1f 100644
 --- a/net/minecraft/server/players/PlayerList.java
 +++ b/net/minecraft/server/players/PlayerList.java
 @@ -374,6 +374,7 @@ public abstract class PlayerList {

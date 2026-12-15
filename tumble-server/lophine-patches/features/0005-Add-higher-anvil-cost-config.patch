@@ -16,7 +16,7 @@ index e5e89a4fe5daad6cc97bf157509a87e8b0e9b88f..ac3365f1d25bd9e05facfde8a63e7519
 +    public static boolean allow_higher_levels_cost = false;
  }
 diff --git a/src/main/resources/assets/lophine/lang/en_us.json b/src/main/resources/assets/lophine/lang/en_us.json
-index d11e5a9485535fbf834b1652ae6927efe005a2ef..07c8b56d0d692a3478df03decb5c718f71dcb53d 100644
+index c606fce6a176ffd7e3b7e6316441885d3b5f991f..24dc8e3f8d21fe1f7a4734f5aaf464cd6792292f 100644
 --- a/src/main/resources/assets/lophine/lang/en_us.json
 +++ b/src/main/resources/assets/lophine/lang/en_us.json
 @@ -1638,6 +1638,7 @@

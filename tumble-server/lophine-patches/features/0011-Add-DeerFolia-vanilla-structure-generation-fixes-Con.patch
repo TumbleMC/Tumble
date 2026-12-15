@@ -220,7 +220,7 @@ index 0000000000000000000000000000000000000000..925d674e8e904b4cc7a99c354d5c79fb
 +    }
 +}
 diff --git a/src/main/resources/assets/lophine/lang/en_us.json b/src/main/resources/assets/lophine/lang/en_us.json
-index bf13d239bf116350ce2702e883788d07b535b6b1..d5164d5acbc3a0cb8cedec361601d7b9a168c88e 100644
+index 651d944d1048aa5482c4887f46f48f19d8727cd6..5237881d2a9c2a53c57551dcdfa47bed1162b3cf 100644
 --- a/src/main/resources/assets/lophine/lang/en_us.json
 +++ b/src/main/resources/assets/lophine/lang/en_us.json
 @@ -1646,6 +1646,52 @@

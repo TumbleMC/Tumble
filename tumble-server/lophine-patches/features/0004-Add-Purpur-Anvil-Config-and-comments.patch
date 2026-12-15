@@ -28,7 +28,7 @@ index 0000000000000000000000000000000000000000..e5e89a4fe5daad6cc97bf157509a87e8
 +    public static boolean replace_incompatible_enchants = false;
 +}
 diff --git a/src/main/resources/assets/lophine/lang/en_us.json b/src/main/resources/assets/lophine/lang/en_us.json
-index 975edacbe2c15b2622e61c7d69c58d3b0595dbcf..d11e5a9485535fbf834b1652ae6927efe005a2ef 100644
+index 9079eddb15beeec6b7c21fbddaa1f69f0f11e2bd..c606fce6a176ffd7e3b7e6316441885d3b5f991f 100644
 --- a/src/main/resources/assets/lophine/lang/en_us.json
 +++ b/src/main/resources/assets/lophine/lang/en_us.json
 @@ -1637,6 +1637,11 @@

@@ -65,7 +65,7 @@ index 0000000000000000000000000000000000000000..5da3ef09efd2692e66f39732303c0113
 +}
 \ No newline at end of file
 diff --git a/src/main/resources/assets/lophine/lang/en_us.json b/src/main/resources/assets/lophine/lang/en_us.json
-index 07c8b56d0d692a3478df03decb5c718f71dcb53d..e9ec0d5b631012eaf51a74d8329ffa8a8bbf8a90 100644
+index 24dc8e3f8d21fe1f7a4734f5aaf464cd6792292f..5d7f654b6ac3e0da22bd4cc45cd25408526f7993 100644
 --- a/src/main/resources/assets/lophine/lang/en_us.json
 +++ b/src/main/resources/assets/lophine/lang/en_us.json
 @@ -1643,6 +1643,16 @@
