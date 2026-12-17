@@ -65,7 +65,7 @@ index 0000000000000000000000000000000000000000..5da3ef09efd2692e66f39732303c0113
 +}
 \ No newline at end of file
 diff --git a/src/main/resources/assets/lophine/lang/en_us.json b/src/main/resources/assets/lophine/lang/en_us.json
-index 24dc8e3f8d21fe1f7a4734f5aaf464cd6792292f..5d7f654b6ac3e0da22bd4cc45cd25408526f7993 100644
+index 44b52078f8bdbce1299665e3fc41d3d2696a5a1f..d698aaaaf55badcc7aaded5096e963329bd7d034 100644
 --- a/src/main/resources/assets/lophine/lang/en_us.json
 +++ b/src/main/resources/assets/lophine/lang/en_us.json
 @@ -1643,6 +1643,16 @@
@@ -86,7 +86,7 @@ index 24dc8e3f8d21fe1f7a4734f5aaf464cd6792292f..5d7f654b6ac3e0da22bd4cc45cd25408
    "vanilla.command.save-all.refactor.already": "Server is already in saving! Please wait...",
    "vanilla.command.save-all.refactor.failure": "At least one region failed to save!",
 diff --git a/src/main/resources/assets/lophine/lang/zh_cn.json b/src/main/resources/assets/lophine/lang/zh_cn.json
-index 8b4dd1b1df79d8bed706c9f5241c0e9b0a00625a..78a40835b98fbe6d4a2c12ac25ef41a0dcb503f9 100644
+index ee61ed84227700de7713fa76695156498b246773..a424a0ba938f6e55da5cc65b3c8e8472d91ba71e 100644
 --- a/src/main/resources/assets/lophine/lang/zh_cn.json
 +++ b/src/main/resources/assets/lophine/lang/zh_cn.json
 @@ -1643,6 +1643,16 @@

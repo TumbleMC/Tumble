@@ -220,7 +220,7 @@ index 0000000000000000000000000000000000000000..925d674e8e904b4cc7a99c354d5c79fb
 +    }
 +}
 diff --git a/src/main/resources/assets/lophine/lang/en_us.json b/src/main/resources/assets/lophine/lang/en_us.json
-index 651d944d1048aa5482c4887f46f48f19d8727cd6..5237881d2a9c2a53c57551dcdfa47bed1162b3cf 100644
+index 478ef4c819ea636bba96d5ccb905419ca4b6b1b7..f426ac5acbbf2beeeaf18b262a2eacc1ed69f5bb 100644
 --- a/src/main/resources/assets/lophine/lang/en_us.json
 +++ b/src/main/resources/assets/lophine/lang/en_us.json
 @@ -1646,6 +1646,52 @@
@@ -277,7 +277,7 @@ index 651d944d1048aa5482c4887f46f48f19d8727cd6..5237881d2a9c2a53c57551dcdfa47bed
    "tumble.optimizations.afk_network.afk_enter_message.comment": "Message sent once when a player becomes AFK. Placeholder: {player}. Empty disables it. Supports & and &#RRGGBB color codes.",
    "tumble.optimizations.afk_network.afk_exit_message.comment": "Message sent when a player becomes active again. Placeholders: {player}, {saved_traffic}, {saved_bandwidth}. Empty disables it.",
 diff --git a/src/main/resources/assets/lophine/lang/zh_cn.json b/src/main/resources/assets/lophine/lang/zh_cn.json
-index 9bc8c9c208d510d000065168ecd70949a34bb365..300dd3b5a529ec8bc5d918a1239af65e557e3432 100644
+index ff1356160216dec6e014ccea541daf067609d36c..4192b2177daa57e1812e51c3004bdc80b7fb74ab 100644
 --- a/src/main/resources/assets/lophine/lang/zh_cn.json
 +++ b/src/main/resources/assets/lophine/lang/zh_cn.json
 @@ -1646,6 +1646,52 @@

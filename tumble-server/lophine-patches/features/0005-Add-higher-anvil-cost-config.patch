@@ -16,7 +16,7 @@ index e5e89a4fe5daad6cc97bf157509a87e8b0e9b88f..ac3365f1d25bd9e05facfde8a63e7519
 +    public static boolean allow_higher_levels_cost = false;
  }
 diff --git a/src/main/resources/assets/lophine/lang/en_us.json b/src/main/resources/assets/lophine/lang/en_us.json
-index c606fce6a176ffd7e3b7e6316441885d3b5f991f..24dc8e3f8d21fe1f7a4734f5aaf464cd6792292f 100644
+index 2a6713013debc94a2c47e82edc71b747de2c9e34..44b52078f8bdbce1299665e3fc41d3d2696a5a1f 100644
 --- a/src/main/resources/assets/lophine/lang/en_us.json
 +++ b/src/main/resources/assets/lophine/lang/en_us.json
 @@ -1638,6 +1638,7 @@
@@ -28,7 +28,7 @@ index c606fce6a176ffd7e3b7e6316441885d3b5f991f..24dc8e3f8d21fe1f7a4734f5aaf464cd
    "tumble.function.anvil.allow_incompatible_enchants.comment": "Allows applying enchantments together that are normally incompatible.\nFor example, protection and fire protection or fortune and silk touch.",
    "tumble.function.anvil.replace_incompatible_enchants.comment": "When applying enchantments together that are incompatible,\ninstead of using the enchantment in the base item,\nthe enchantment will be replaced by the enchantment on the secondary item.",
 diff --git a/src/main/resources/assets/lophine/lang/zh_cn.json b/src/main/resources/assets/lophine/lang/zh_cn.json
-index a6f849358d3b44c60d49f4797de26a05e514f35b..8b4dd1b1df79d8bed706c9f5241c0e9b0a00625a 100644
+index b3ba68a3cb65dabb24b7a9ebb5c28150c97ca1ae..ee61ed84227700de7713fa76695156498b246773 100644
 --- a/src/main/resources/assets/lophine/lang/zh_cn.json
 +++ b/src/main/resources/assets/lophine/lang/zh_cn.json
 @@ -1638,6 +1638,7 @@
