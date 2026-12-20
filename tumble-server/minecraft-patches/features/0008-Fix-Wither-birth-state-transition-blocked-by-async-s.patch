@@ -1,0 +1,39 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: NatJerry <xiaomajunqwq123@outlook.com>
+Date: Mon, 21 Dec 2026 00:02:39 +0800
+Subject: [PATCH] Fix Wither birth state transition blocked by async spawn
+ sound
+
+
+diff --git a/net/minecraft/world/entity/boss/wither/WitherBoss.java b/net/minecraft/world/entity/boss/wither/WitherBoss.java
+index 6e9e0c637eec5b2e045b7b530525ebe24d8030ca..17b47e87bab55ff88876cffb3647415dbee85fbf 100644
+--- a/net/minecraft/world/entity/boss/wither/WitherBoss.java
++++ b/net/minecraft/world/entity/boss/wither/WitherBoss.java
+@@ -261,26 +261,17 @@ public class WitherBoss extends Monster implements RangedAttackMob {
+ 
+     @Override
+     protected void customServerAiStep(final ServerLevel level) {
+-        if(carpet.script.external.ScarpetExplosionContinuations.pending(this))return;
+         if (this.getInvulnerableTicks() > 0) {
+             int newCount = this.getInvulnerableTicks() - 1;
+             this.bossEvent.setProgress(1.0F - newCount / 220.0F);
+             if (newCount <= 0) {
+-                final boolean healAtBirth=this.tickCount%10==0;
+                 carpet.script.external.ScarpetExplosionContinuations.runOnce(this,()->{
+                     var event=new org.bukkit.event.entity.ExplosionPrimeEvent(this.getBukkitEntity(),7.0F,false);
+                     level.getCraftServer().getPluginManager().callEvent(event);
+                     if(!event.isCancelled())level.explode(this,this.getX(),this.getEyeY(),this.getZ(),event.getRadius(),event.getFire(),Level.ExplosionInteraction.MOB);
+                 },()->{
+-                    var root=carpet.script.external.ScarpetNativeWork.capture();
+-                    var committed=carpet.script.external.ScarpetWitherSpawnSound.send(this,level).thenCompose(ignored->
+-                        carpet.script.external.ScarpetExplosionContinuations.phase(this,root,()->{
+-                            this.setInvulnerableTicks(newCount);
+-                            if(healAtBirth)this.heal(10.0F,org.bukkit.event.entity.EntityRegainHealthEvent.RegainReason.WITHER_SPAWN);
+-                        }));
+-                    carpet.script.external.ScarpetNativeWork.record(committed);
++                    carpet.script.external.ScarpetNativeWork.record(carpet.script.external.ScarpetWitherSpawnSound.send(this,level));
+                 });
+-                return;
+             }
+ 
+             this.setInvulnerableTicks(newCount);
