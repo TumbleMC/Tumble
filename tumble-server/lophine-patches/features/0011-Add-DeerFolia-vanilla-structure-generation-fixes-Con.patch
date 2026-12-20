@@ -220,10 +220,10 @@ index 0000000000000000000000000000000000000000..925d674e8e904b4cc7a99c354d5c79fb
 +    }
 +}
 diff --git a/src/main/resources/assets/lophine/lang/en_us.json b/src/main/resources/assets/lophine/lang/en_us.json
-index 478ef4c819ea636bba96d5ccb905419ca4b6b1b7..f426ac5acbbf2beeeaf18b262a2eacc1ed69f5bb 100644
+index 3cd0a390955efd094b6e7f6ef2ba2ac1479f509e..5f585f99789f4c163c8d2c515857ce54f72cffe6 100644
 --- a/src/main/resources/assets/lophine/lang/en_us.json
 +++ b/src/main/resources/assets/lophine/lang/en_us.json
-@@ -1646,6 +1646,52 @@
+@@ -1652,6 +1652,52 @@
    "tumble.function.bedrock_stronghold.keep_vanilla_rings.comment": "Keep the vanilla 128 ring-based strongholds inside the ring zone and randomize only strongholds outside it. When off, every stronghold uses the random distribution.",
    "tumble.function.bedrock_stronghold.separation.comment": "Minimum distance between random strongholds in chunks. Must be less than spacing.",
    "tumble.function.bedrock_stronghold.spacing.comment": "Average distance between random strongholds in chunks. 48 means roughly one stronghold per 48x48 chunks.",
@@ -277,10 +277,10 @@ index 478ef4c819ea636bba96d5ccb905419ca4b6b1b7..f426ac5acbbf2beeeaf18b262a2eacc1
    "tumble.optimizations.afk_network.afk_enter_message.comment": "Message sent once when a player becomes AFK. Placeholder: {player}. Empty disables it. Supports & and &#RRGGBB color codes.",
    "tumble.optimizations.afk_network.afk_exit_message.comment": "Message sent when a player becomes active again. Placeholders: {player}, {saved_traffic}, {saved_bandwidth}. Empty disables it.",
 diff --git a/src/main/resources/assets/lophine/lang/zh_cn.json b/src/main/resources/assets/lophine/lang/zh_cn.json
-index ff1356160216dec6e014ccea541daf067609d36c..4192b2177daa57e1812e51c3004bdc80b7fb74ab 100644
+index 9ee45e7f7f090771f92386d8b4439369b5dd0bc7..2a3a69e06a2ba161130ad85d3963d9879f97d28c 100644
 --- a/src/main/resources/assets/lophine/lang/zh_cn.json
 +++ b/src/main/resources/assets/lophine/lang/zh_cn.json
-@@ -1646,6 +1646,52 @@
+@@ -1652,6 +1652,52 @@
    "tumble.function.bedrock_stronghold.keep_vanilla_rings.comment": "环区以内保留原版 128 个环状要塞,仅在环外使用随机分布;关闭时全部要塞使用随机分布。",
    "tumble.function.bedrock_stronghold.separation.comment": "随机要塞之间的最小距离(区块),必须小于 spacing。",
    "tumble.function.bedrock_stronghold.spacing.comment": "随机要塞之间的平均距离(区块)。48 表示大约每 48×48 区块一个要塞。",

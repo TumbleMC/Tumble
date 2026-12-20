@@ -5,7 +5,7 @@ Subject: [PATCH] DeerFolia AFK network optimization
 
 
 diff --git a/ca/spottedleaf/moonrise/patches/chunk_system/player/RegionizedPlayerChunkLoader.java b/ca/spottedleaf/moonrise/patches/chunk_system/player/RegionizedPlayerChunkLoader.java
-index 8dc55bb7bebd51535df255fd4eb8bd7fcfb874e2..f06f5a3f613491c4c7ad9eb21d6d2f98375bf231 100644
+index d1eb362a31cbbe950f902658865a4ac2742a853a..72c600d045fd78c8bd1bcaeba89844d5c06ddd83 100644
 --- a/ca/spottedleaf/moonrise/patches/chunk_system/player/RegionizedPlayerChunkLoader.java
 +++ b/ca/spottedleaf/moonrise/patches/chunk_system/player/RegionizedPlayerChunkLoader.java
 @@ -420,6 +420,67 @@ public final class RegionizedPlayerChunkLoader {
@@ -77,7 +77,7 @@ index 8dc55bb7bebd51535df255fd4eb8bd7fcfb874e2..f06f5a3f613491c4c7ad9eb21d6d2f98
              if (this.delayedTicketOps.isEmpty()) {
                  return;
 diff --git a/net/minecraft/commands/Commands.java b/net/minecraft/commands/Commands.java
-index a6f6cd0c995c20dd5eaf6bc16e0b3d7264e4b616..f72c860f94f61c2cf6d2b00309e63304f612e088 100644
+index c6ac88d772cb201b2e965aa5db4a2446b9deadb1..3fa1163895a2aa19f30f6613edeb19432e9e5a0b 100644
 --- a/net/minecraft/commands/Commands.java
 +++ b/net/minecraft/commands/Commands.java
 @@ -252,6 +252,7 @@ public class Commands {
@@ -89,10 +89,10 @@ index a6f6cd0c995c20dd5eaf6bc16e0b3d7264e4b616..f72c860f94f61c2cf6d2b00309e63304
          RideCommand.register(this.dispatcher);
          RotateCommand.register(this.dispatcher);
 diff --git a/net/minecraft/network/Connection.java b/net/minecraft/network/Connection.java
-index 0a0b3769b9f492fa47c4db2cd76f172d8c484894..807d70f5dabaedbe8a97b0e2edbfb7a84e3ab776 100644
+index 8a95956e59bd14fcf0a88ae7313c07e3d9617a67..472e88018f42fc4d6536576b1a93ee021cd8018d 100644
 --- a/net/minecraft/network/Connection.java
 +++ b/net/minecraft/network/Connection.java
-@@ -100,6 +100,7 @@ public class Connection extends SimpleChannelInboundHandler<Packet<?>> {
+@@ -103,6 +103,7 @@ public class Connection extends SimpleChannelInboundHandler<Packet<?>> {
          }
          return null;
      }
@@ -100,7 +100,7 @@ index 0a0b3769b9f492fa47c4db2cd76f172d8c484894..807d70f5dabaedbe8a97b0e2edbfb7a8
      // Paper end - add utility methods
      // Paper start - packet limiter
      protected final Object PACKET_LIMIT_LOCK = new Object();
-@@ -451,6 +452,14 @@ public class Connection extends SimpleChannelInboundHandler<Packet<?>> {
+@@ -465,6 +466,14 @@ public class Connection extends SimpleChannelInboundHandler<Packet<?>> {
              return;
          }
  
@@ -176,7 +176,7 @@ index a66d8fe21b7c162340ea2f6ac0b02de6093ad3b8..45c4c6e750994d4b5f79c87545b41773
          BlockPos.MutableBlockPos cursor = new BlockPos.MutableBlockPos();
  
 diff --git a/net/minecraft/server/level/ChunkMap.java b/net/minecraft/server/level/ChunkMap.java
-index 03b4614473addb5777434657a51e4865992d7e23..9df05fd01e85ea7a88ff3663d26229d1f3363149 100644
+index a58b745f17e67c1736bbb48676f2dfd958175dda..d7d87f51345e32bcccf893d711b0d51ba98b0486 100644
 --- a/net/minecraft/server/level/ChunkMap.java
 +++ b/net/minecraft/server/level/ChunkMap.java
 @@ -1361,6 +1361,22 @@ public class ChunkMap extends SimpleRegionStorage implements ChunkHolder.PlayerP
@@ -220,7 +220,7 @@ index 03b4614473addb5777434657a51e4865992d7e23..9df05fd01e85ea7a88ff3663d26229d1
                  this.serverEntity.removePairing(player);
                  if (this.seenBy.isEmpty()) {
                      ChunkMap.this.level.debugSynchronizers().dropEntity(this.entity);
-@@ -1441,6 +1460,7 @@ public class ChunkMap extends SimpleRegionStorage implements ChunkHolder.PlayerP
+@@ -1445,6 +1464,7 @@ public class ChunkMap extends SimpleRegionStorage implements ChunkHolder.PlayerP
                          // Paper start - entity tracking events
                          if (io.papermc.paper.event.player.PlayerTrackEntityEvent.getHandlerList().getRegisteredListeners().length == 0 || new io.papermc.paper.event.player.PlayerTrackEntityEvent(player.getBukkitEntity(), this.entity.getBukkitEntity()).callEvent()) {
                          this.serverEntity.addPairing(player);
@@ -229,10 +229,10 @@ index 03b4614473addb5777434657a51e4865992d7e23..9df05fd01e85ea7a88ff3663d26229d1
                              ChunkMap.this.level.debugSynchronizers().registerEntity(this.entity);
                          }
 diff --git a/net/minecraft/server/level/ServerPlayer.java b/net/minecraft/server/level/ServerPlayer.java
-index f227cd1fa6973672d3017203f85e004bd5f57e3a..f81ae7f559a95b19044794cfc6de129c88a82c38 100644
+index 5522ae54d8d9fcef6401938ad9d2ca205dcdcee3..ce38d4432cdd87276f53d3964a7f16ac96210660 100644
 --- a/net/minecraft/server/level/ServerPlayer.java
 +++ b/net/minecraft/server/level/ServerPlayer.java
-@@ -845,6 +845,7 @@ public class ServerPlayer extends Player implements ca.spottedleaf.moonrise.patc
+@@ -854,6 +854,7 @@ public class ServerPlayer extends Player implements ca.spottedleaf.moonrise.patc
      @Override
      public void tick() {
          if (carpet.script.external.ScarpetNativeRemovals.tickPending(this)) return;
@@ -240,7 +240,7 @@ index f227cd1fa6973672d3017203f85e004bd5f57e3a..f81ae7f559a95b19044794cfc6de129c
          if (fun.bm.lophine.carpet.config.modules.GeneralCompatConfig.forceRestock) {
              Inventory inventory = this.getInventory();
              var items = inventory.getNonEquipmentItems();
-@@ -3369,6 +3370,11 @@ public class ServerPlayer extends Player implements ca.spottedleaf.moonrise.patc
+@@ -3413,6 +3414,11 @@ public class ServerPlayer extends Player implements ca.spottedleaf.moonrise.patc
  
      public void resetLastActionTime() {
          this.lastActionTime = Util.getMillis();
@@ -282,10 +282,10 @@ index 196c01fe5f200ed57e6f23e0939cac616305571a..452be413d4ef790ad693756a6f7cf3fd
          int maxBatchSize = Mth.floor(this.batchQuota);
          List<LevelChunk> chunks;
 diff --git a/net/minecraft/server/network/ServerGamePacketListenerImpl.java b/net/minecraft/server/network/ServerGamePacketListenerImpl.java
-index 5c4e770851b162721efd58bc0db1d3d641b226c7..495f96e077a0e09bdd6f8717975e3e51f4d14dff 100644
+index da2035d8d7bb3a07633c7aecbe4694c3430f5dd0..45fcb29b93ee435cd4a581f8c926e58560f181e8 100644
 --- a/net/minecraft/server/network/ServerGamePacketListenerImpl.java
 +++ b/net/minecraft/server/network/ServerGamePacketListenerImpl.java
-@@ -538,7 +538,10 @@ public class ServerGamePacketListenerImpl
+@@ -549,7 +549,10 @@ public class ServerGamePacketListenerImpl
      public void handlePlayerInput(final ServerboundPlayerInputPacket packet) {
          PacketUtils.ensureRunningOnSameThread(packet, this, this.player.level());
          // CraftBukkit start
@@ -297,7 +297,7 @@ index 5c4e770851b162721efd58bc0db1d3d641b226c7..495f96e077a0e09bdd6f8717975e3e51
              PlayerInputEvent event = new PlayerInputEvent(this.player.getBukkitEntity(), new org.bukkit.craftbukkit.CraftInput(packet.input()));
              this.cserver.getPluginManager().callEvent(event);
          }
-@@ -562,7 +565,10 @@ public class ServerGamePacketListenerImpl
+@@ -573,7 +576,10 @@ public class ServerGamePacketListenerImpl
          if (this.player.getVehicle() != null && (carpetInput.jump() || carpetInput.shift() || carpetInput.forward() || carpetInput.backward() || carpetInput.left() || carpetInput.right())) carpet.script.CarpetEventServer.Event.PLAYER_RIDES.onMountControls(this.player, carpetInput.left() == carpetInput.right() ? 0 : carpetInput.left() ? -1 : 1, carpetInput.forward() == carpetInput.backward() ? 0 : carpetInput.forward() ? 1 : -1, carpetInput.jump(), carpetInput.shift());
          this.player.setLastClientInput(packet.input());
          if (this.hasClientLoaded()) {
@@ -309,7 +309,7 @@ index 5c4e770851b162721efd58bc0db1d3d641b226c7..495f96e077a0e09bdd6f8717975e3e51
              // this.player.setShiftKeyDown(packet.input().shift()); // Paper - move up and only set if event is not cancelled.
          }
          // Paper start - Add option to make parrots stay
-@@ -593,6 +599,14 @@ public class ServerGamePacketListenerImpl
+@@ -604,6 +610,14 @@ public class ServerGamePacketListenerImpl
          if (containsInvalidValues(movingToPos.x(), movingToPos.y(), movingToPos.z(), movingTo.yRot(), movingTo.xRot())) {
              this.disconnect(Component.translatable("multiplayer.disconnect.invalid_vehicle_movement"), org.bukkit.event.player.PlayerKickEvent.Cause.INVALID_VEHICLE_MOVEMENT); // Paper - kick event cause
          } else if (!this.updateAwaitingTeleport() && this.hasClientLoaded()) {
@@ -324,7 +324,7 @@ index 5c4e770851b162721efd58bc0db1d3d641b226c7..495f96e077a0e09bdd6f8717975e3e51
              Entity vehicle = this.player.getRootVehicle();
              // Paper start - Don't allow vehicle movement from players while teleporting
              if (this.awaitingPositionFromClient != null || this.player.isImmobile() || vehicle.isRemoved()) {
-@@ -1614,6 +1628,16 @@ public class ServerGamePacketListenerImpl
+@@ -1639,6 +1653,16 @@ public class ServerGamePacketListenerImpl
                  this.receivedPositionThisTick = true;
              }
  
@@ -341,15 +341,15 @@ index 5c4e770851b162721efd58bc0db1d3d641b226c7..495f96e077a0e09bdd6f8717975e3e51
              if (!this.player.wonGame && !this.player.isImmobile()) { // CraftBukkit
                  if (this.tickCount == 0) {
                      this.resetPosition();
-@@ -2601,6 +2625,7 @@ public class ServerGamePacketListenerImpl
-     @Override
+@@ -2627,6 +2651,7 @@ public class ServerGamePacketListenerImpl
      public void onDisconnect(final DisconnectionDetails details) {
+         fun.bm.lophine.carpet.tis.TisPossession.disconnected(this);
          if (!this.waitingForSwitchToConfig) carpet.script.external.ScarpetRuntime.onLeave(this.player, details.reason());
 +        cn.lunadeer.mc.deerfolia.afknetwork.AfkNetworkManager.onDisconnect(this.player); // DeerFolia - AFK network optimization //Tumble
          LOGGER.info("{} lost connection: {}", this.player.getPlainTextName(), details.reason().getString());
          // Paper start - Fix kick event leave message not being sent
          if (!this.waitingForSwitchToConfig) this.removePlayerFromWorld(details); // Paper - Don't remove player twice when disconnected during config switch
-@@ -2756,6 +2781,7 @@ public class ServerGamePacketListenerImpl
+@@ -2782,6 +2807,7 @@ public class ServerGamePacketListenerImpl
              return;
          }
          // CraftBukkit end
@@ -357,7 +357,7 @@ index 5c4e770851b162721efd58bc0db1d3d641b226c7..495f96e077a0e09bdd6f8717975e3e51
          Optional<LastSeenMessages> unpackedLastSeen = this.unpackAndApplyLastSeen(packet.lastSeenMessages());
          if (!unpackedLastSeen.isEmpty()) {
              this.tryHandleChat(packet.message(), false, () -> {
-@@ -2780,6 +2806,7 @@ public class ServerGamePacketListenerImpl
+@@ -2806,6 +2832,7 @@ public class ServerGamePacketListenerImpl
  
      @Override
      public void handleChatCommand(final ServerboundChatCommandPacket packet) {
@@ -365,7 +365,7 @@ index 5c4e770851b162721efd58bc0db1d3d641b226c7..495f96e077a0e09bdd6f8717975e3e51
          this.tryHandleChat(packet.command(), true, () -> {
              // CraftBukkit start - SPIGOT-7346: Prevent disconnected players from executing commands
              if (this.player.hasDisconnected()) {
-@@ -2819,6 +2846,7 @@ public class ServerGamePacketListenerImpl
+@@ -2845,6 +2872,7 @@ public class ServerGamePacketListenerImpl
  
      @Override
      public void handleSignedChatCommand(final ServerboundChatCommandSignedPacket packet) {
@@ -374,7 +374,7 @@ index 5c4e770851b162721efd58bc0db1d3d641b226c7..495f96e077a0e09bdd6f8717975e3e51
          if (!unpackedLastSeen.isEmpty()) {
              this.tryHandleChat(packet.command(), true, () -> {
 diff --git a/net/minecraft/server/players/PlayerList.java b/net/minecraft/server/players/PlayerList.java
-index a434a0274497e6c64badee18a307f4988a285936..3ec98f3d160d767b03e05f0bea45288c021d2b1f 100644
+index 2c3ae6d8c2214f87980c434578f97a64a78b1288..6add10df313631d0c392428609904760539af99d 100644
 --- a/net/minecraft/server/players/PlayerList.java
 +++ b/net/minecraft/server/players/PlayerList.java
 @@ -374,6 +374,7 @@ public abstract class PlayerList {

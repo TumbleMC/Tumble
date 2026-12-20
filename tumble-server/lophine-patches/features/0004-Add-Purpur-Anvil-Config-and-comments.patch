@@ -28,10 +28,10 @@ index 0000000000000000000000000000000000000000..e5e89a4fe5daad6cc97bf157509a87e8
 +    public static boolean replace_incompatible_enchants = false;
 +}
 diff --git a/src/main/resources/assets/lophine/lang/en_us.json b/src/main/resources/assets/lophine/lang/en_us.json
-index 417d3e74d532d5fc83abfd39010905892b02d88b..2a6713013debc94a2c47e82edc71b747de2c9e34 100644
+index bf908994d8069cecff166949e07fe58e36e41b77..77587be5cdd7b3b3a364cdb24916c4add9f76845 100644
 --- a/src/main/resources/assets/lophine/lang/en_us.json
 +++ b/src/main/resources/assets/lophine/lang/en_us.json
-@@ -1637,6 +1637,11 @@
+@@ -1643,6 +1643,11 @@
    "luminol.unsupported.disable_check_for_folia_supported.disable_for_leaves.comment": "Disable check for folia-supported for leaves plugin.\nATTENTION: No support will be provided if you enabled this.",
    "luminol.unsupported.disable_check_for_folia_supported.disable_for_paper": "Disable check for spigot/bukkit/paper plugin",
    "luminol.unsupported.disable_check_for_folia_supported.disable_for_paper.comment": "Disable check for folia-supported for spigot/bukkit/paper plugin.\nATTENTION: No support will be provided if you enabled this.",
@@ -44,10 +44,10 @@ index 417d3e74d532d5fc83abfd39010905892b02d88b..2a6713013debc94a2c47e82edc71b747
    "vanilla.command.save-all.refactor.already": "Server is already in saving! Please wait...",
    "vanilla.command.save-all.refactor.failure": "At least one region failed to save!",
 diff --git a/src/main/resources/assets/lophine/lang/zh_cn.json b/src/main/resources/assets/lophine/lang/zh_cn.json
-index 0ca59600d0cea448d19ba2e6e8d15772453c1808..b3ba68a3cb65dabb24b7a9ebb5c28150c97ca1ae 100644
+index 7346ee56da0450659173f8bfc35717cf60e47077..bb3ceeba70595745e9099497345bdd18c9cff5f8 100644
 --- a/src/main/resources/assets/lophine/lang/zh_cn.json
 +++ b/src/main/resources/assets/lophine/lang/zh_cn.json
-@@ -1637,6 +1637,11 @@
+@@ -1643,6 +1643,11 @@
    "luminol.unsupported.disable_check_for_folia_supported.disable_for_leaves.comment": "禁用对 leaves 插件 folia-supported 的检查。\n注意：启用后将不提供支持。",
    "luminol.unsupported.disable_check_for_folia_supported.disable_for_paper": "禁用 spigot/bukkit/paper 插件检查",
    "luminol.unsupported.disable_check_for_folia_supported.disable_for_paper.comment": "禁用对 spigot/bukkit/paper 插件 folia-supported 的检查。\n注意：启用后将不提供支持。",

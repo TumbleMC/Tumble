@@ -22,10 +22,10 @@ index 0000000000000000000000000000000000000000..d66f4353424769df09591e9453f3cf66
 +    public static boolean enabled = false;
 +}
 diff --git a/src/main/resources/assets/lophine/lang/en_us.json b/src/main/resources/assets/lophine/lang/en_us.json
-index f426ac5acbbf2beeeaf18b262a2eacc1ed69f5bb..005aa534a49233c7b0bdd9c9107274228805fa42 100644
+index 5f585f99789f4c163c8d2c515857ce54f72cffe6..8c45d366d05b62c81a2e986c4f6772b901530caf 100644
 --- a/src/main/resources/assets/lophine/lang/en_us.json
 +++ b/src/main/resources/assets/lophine/lang/en_us.json
-@@ -1692,6 +1692,8 @@
+@@ -1698,6 +1698,8 @@
    "tumble.function.structure_generation_fixes.villages.savanna_small_farm.comment": "MC-306596: repair savanna_small_farm placement below an internal terrain-matching road connector.",
    "tumble.function.structure_generation_fixes.villages.snow_pile.comment": "Allow vanilla village snow piles affected by the same shallow-world height check.",
    "tumble.function.structure_generation_fixes.villages.snowy_shepherds_house1.comment": "MC-170550: repair the snowy_shepherds_house_1 entrance in normal and zombie villages.",
@@ -35,10 +35,10 @@ index f426ac5acbbf2beeeaf18b262a2eacc1ed69f5bb..005aa534a49233c7b0bdd9c910727422
    "tumble.optimizations.afk_network.afk_enter_message.comment": "Message sent once when a player becomes AFK. Placeholder: {player}. Empty disables it. Supports & and &#RRGGBB color codes.",
    "tumble.optimizations.afk_network.afk_exit_message.comment": "Message sent when a player becomes active again. Placeholders: {player}, {saved_traffic}, {saved_bandwidth}. Empty disables it.",
 diff --git a/src/main/resources/assets/lophine/lang/zh_cn.json b/src/main/resources/assets/lophine/lang/zh_cn.json
-index 4192b2177daa57e1812e51c3004bdc80b7fb74ab..c6287cf7992428a9c6c0c0ef46619308d431d05e 100644
+index 2a3a69e06a2ba161130ad85d3963d9879f97d28c..5c9eadb19a306b36aebbde25934a96eb0043b790 100644
 --- a/src/main/resources/assets/lophine/lang/zh_cn.json
 +++ b/src/main/resources/assets/lophine/lang/zh_cn.json
-@@ -1692,6 +1692,8 @@
+@@ -1698,6 +1698,8 @@
    "tumble.function.structure_generation_fixes.villages.savanna_small_farm.comment": "MC-306596:修复 savanna_small_farm 被内部地形匹配道路连接件盖住的问题。",
    "tumble.function.structure_generation_fixes.villages.snow_pile.comment": "允许受同一浅层世界高度检查影响的原版村庄雪堆放置。",
    "tumble.function.structure_generation_fixes.villages.snowy_shepherds_house1.comment": "MC-170550:修复普通与僵尸村庄中 snowy_shepherds_house_1 的入口。",

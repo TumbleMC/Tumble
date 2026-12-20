@@ -16,10 +16,10 @@ index e5e89a4fe5daad6cc97bf157509a87e8b0e9b88f..ac3365f1d25bd9e05facfde8a63e7519
 +    public static boolean allow_higher_levels_cost = false;
  }
 diff --git a/src/main/resources/assets/lophine/lang/en_us.json b/src/main/resources/assets/lophine/lang/en_us.json
-index 2a6713013debc94a2c47e82edc71b747de2c9e34..44b52078f8bdbce1299665e3fc41d3d2696a5a1f 100644
+index 77587be5cdd7b3b3a364cdb24916c4add9f76845..11ae3b38c836e837ef3ee7cd12da95634d8d1e15 100644
 --- a/src/main/resources/assets/lophine/lang/en_us.json
 +++ b/src/main/resources/assets/lophine/lang/en_us.json
-@@ -1638,6 +1638,7 @@
+@@ -1644,6 +1644,7 @@
    "luminol.unsupported.disable_check_for_folia_supported.disable_for_paper": "Disable check for spigot/bukkit/paper plugin",
    "luminol.unsupported.disable_check_for_folia_supported.disable_for_paper.comment": "Disable check for folia-supported for spigot/bukkit/paper plugin.\nATTENTION: No support will be provided if you enabled this.",
    "tumble.function.anvil.allow_higher_enchants_levels.comment": "Allows the ability to increase enchantments passed their maximum level.\nFor example, efficiency V + efficiency V = efficiency VI.",
@@ -28,10 +28,10 @@ index 2a6713013debc94a2c47e82edc71b747de2c9e34..44b52078f8bdbce1299665e3fc41d3d2
    "tumble.function.anvil.allow_incompatible_enchants.comment": "Allows applying enchantments together that are normally incompatible.\nFor example, protection and fire protection or fortune and silk touch.",
    "tumble.function.anvil.replace_incompatible_enchants.comment": "When applying enchantments together that are incompatible,\ninstead of using the enchantment in the base item,\nthe enchantment will be replaced by the enchantment on the secondary item.",
 diff --git a/src/main/resources/assets/lophine/lang/zh_cn.json b/src/main/resources/assets/lophine/lang/zh_cn.json
-index b3ba68a3cb65dabb24b7a9ebb5c28150c97ca1ae..ee61ed84227700de7713fa76695156498b246773 100644
+index bb3ceeba70595745e9099497345bdd18c9cff5f8..13f13ab7bd363827dc9c73a0371bea4a718b2fb9 100644
 --- a/src/main/resources/assets/lophine/lang/zh_cn.json
 +++ b/src/main/resources/assets/lophine/lang/zh_cn.json
-@@ -1638,6 +1638,7 @@
+@@ -1644,6 +1644,7 @@
    "luminol.unsupported.disable_check_for_folia_supported.disable_for_paper": "禁用 spigot/bukkit/paper 插件检查",
    "luminol.unsupported.disable_check_for_folia_supported.disable_for_paper.comment": "禁用对 spigot/bukkit/paper 插件 folia-supported 的检查。\n注意：启用后将不提供支持。",
    "tumble.function.anvil.allow_higher_enchants_levels.comment": "允许附魔等级超过最大等级。\n例如：效率 V + 效率 V = 效率 VI。",
