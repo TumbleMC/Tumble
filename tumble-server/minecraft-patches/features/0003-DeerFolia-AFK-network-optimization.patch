@@ -229,7 +229,7 @@ index a58b745f17e67c1736bbb48676f2dfd958175dda..d7d87f51345e32bcccf893d711b0d51b
                              ChunkMap.this.level.debugSynchronizers().registerEntity(this.entity);
                          }
 diff --git a/net/minecraft/server/level/ServerPlayer.java b/net/minecraft/server/level/ServerPlayer.java
-index 5522ae54d8d9fcef6401938ad9d2ca205dcdcee3..ce38d4432cdd87276f53d3964a7f16ac96210660 100644
+index d16083ee1ac80bff6f02f266104719bf0da42827..2bc69a6f7ae9b9006c2342923c429c1838eeda2c 100644
 --- a/net/minecraft/server/level/ServerPlayer.java
 +++ b/net/minecraft/server/level/ServerPlayer.java
 @@ -854,6 +854,7 @@ public class ServerPlayer extends Player implements ca.spottedleaf.moonrise.patc
@@ -240,7 +240,7 @@ index 5522ae54d8d9fcef6401938ad9d2ca205dcdcee3..ce38d4432cdd87276f53d3964a7f16ac
          if (fun.bm.lophine.carpet.config.modules.GeneralCompatConfig.forceRestock) {
              Inventory inventory = this.getInventory();
              var items = inventory.getNonEquipmentItems();
-@@ -3413,6 +3414,11 @@ public class ServerPlayer extends Player implements ca.spottedleaf.moonrise.patc
+@@ -3432,6 +3433,11 @@ public class ServerPlayer extends Player implements ca.spottedleaf.moonrise.patc
  
      public void resetLastActionTime() {
          this.lastActionTime = Util.getMillis();
@@ -282,7 +282,7 @@ index 196c01fe5f200ed57e6f23e0939cac616305571a..452be413d4ef790ad693756a6f7cf3fd
          int maxBatchSize = Mth.floor(this.batchQuota);
          List<LevelChunk> chunks;
 diff --git a/net/minecraft/server/network/ServerGamePacketListenerImpl.java b/net/minecraft/server/network/ServerGamePacketListenerImpl.java
-index da2035d8d7bb3a07633c7aecbe4694c3430f5dd0..45fcb29b93ee435cd4a581f8c926e58560f181e8 100644
+index 6d31ca67e8c4a6e818276cab7fd8c7e29542246e..a8650397937d634a80fbb96678b366130caa932c 100644
 --- a/net/minecraft/server/network/ServerGamePacketListenerImpl.java
 +++ b/net/minecraft/server/network/ServerGamePacketListenerImpl.java
 @@ -549,7 +549,10 @@ public class ServerGamePacketListenerImpl
@@ -324,7 +324,7 @@ index da2035d8d7bb3a07633c7aecbe4694c3430f5dd0..45fcb29b93ee435cd4a581f8c926e585
              Entity vehicle = this.player.getRootVehicle();
              // Paper start - Don't allow vehicle movement from players while teleporting
              if (this.awaitingPositionFromClient != null || this.player.isImmobile() || vehicle.isRemoved()) {
-@@ -1639,6 +1653,16 @@ public class ServerGamePacketListenerImpl
+@@ -1643,6 +1657,16 @@ public class ServerGamePacketListenerImpl
                  this.receivedPositionThisTick = true;
              }
  
@@ -341,7 +341,7 @@ index da2035d8d7bb3a07633c7aecbe4694c3430f5dd0..45fcb29b93ee435cd4a581f8c926e585
              if (!this.player.wonGame && !this.player.isImmobile()) { // CraftBukkit
                  if (this.tickCount == 0) {
                      this.resetPosition();
-@@ -2627,6 +2651,7 @@ public class ServerGamePacketListenerImpl
+@@ -2631,6 +2655,7 @@ public class ServerGamePacketListenerImpl
      public void onDisconnect(final DisconnectionDetails details) {
          fun.bm.lophine.carpet.tis.TisPossession.disconnected(this);
          if (!this.waitingForSwitchToConfig) carpet.script.external.ScarpetRuntime.onLeave(this.player, details.reason());
@@ -349,7 +349,7 @@ index da2035d8d7bb3a07633c7aecbe4694c3430f5dd0..45fcb29b93ee435cd4a581f8c926e585
          LOGGER.info("{} lost connection: {}", this.player.getPlainTextName(), details.reason().getString());
          // Paper start - Fix kick event leave message not being sent
          if (!this.waitingForSwitchToConfig) this.removePlayerFromWorld(details); // Paper - Don't remove player twice when disconnected during config switch
-@@ -2782,6 +2807,7 @@ public class ServerGamePacketListenerImpl
+@@ -2786,6 +2811,7 @@ public class ServerGamePacketListenerImpl
              return;
          }
          // CraftBukkit end
@@ -357,7 +357,7 @@ index da2035d8d7bb3a07633c7aecbe4694c3430f5dd0..45fcb29b93ee435cd4a581f8c926e585
          Optional<LastSeenMessages> unpackedLastSeen = this.unpackAndApplyLastSeen(packet.lastSeenMessages());
          if (!unpackedLastSeen.isEmpty()) {
              this.tryHandleChat(packet.message(), false, () -> {
-@@ -2806,6 +2832,7 @@ public class ServerGamePacketListenerImpl
+@@ -2810,6 +2836,7 @@ public class ServerGamePacketListenerImpl
  
      @Override
      public void handleChatCommand(final ServerboundChatCommandPacket packet) {
@@ -365,7 +365,7 @@ index da2035d8d7bb3a07633c7aecbe4694c3430f5dd0..45fcb29b93ee435cd4a581f8c926e585
          this.tryHandleChat(packet.command(), true, () -> {
              // CraftBukkit start - SPIGOT-7346: Prevent disconnected players from executing commands
              if (this.player.hasDisconnected()) {
-@@ -2845,6 +2872,7 @@ public class ServerGamePacketListenerImpl
+@@ -2849,6 +2876,7 @@ public class ServerGamePacketListenerImpl
  
      @Override
      public void handleSignedChatCommand(final ServerboundChatCommandSignedPacket packet) {

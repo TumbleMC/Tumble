@@ -5,7 +5,7 @@ Subject: [PATCH] Add Tumble Config
 
 
 diff --git a/src/main/java/me/earthme/luminol/config/ConfigManager.java b/src/main/java/me/earthme/luminol/config/ConfigManager.java
-index 2cb7216c3e47ff3194621dd3b37a6ef7951034dd..1a8c3f59860bb27a0e8073ffc505a9f8e24ccad3 100644
+index 0e3d822249584c963cfcbdf9536520b218b04b6f..a4b38d447ffa531f060a3fd9b40fcdbdfd5156ef 100644
 --- a/src/main/java/me/earthme/luminol/config/ConfigManager.java
 +++ b/src/main/java/me/earthme/luminol/config/ConfigManager.java
 @@ -44,6 +44,7 @@ public class ConfigManager {

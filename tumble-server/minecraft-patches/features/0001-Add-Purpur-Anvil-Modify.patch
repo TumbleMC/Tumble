@@ -5,7 +5,7 @@ Subject: [PATCH] Add Purpur Anvil Modify
 
 
 diff --git a/net/minecraft/world/inventory/AbstractContainerMenu.java b/net/minecraft/world/inventory/AbstractContainerMenu.java
-index c28245984412972b858730ec4c765f560b15f8c2..c785d514606cc796e51df9ce7e2b2ca02b4d7a3b 100644
+index 0055667d9cf878caf8b36a95084a778f67ef2b83..2a2cf8254433dc47212a72d8b59853c7f4bcbc60 100644
 --- a/net/minecraft/world/inventory/AbstractContainerMenu.java
 +++ b/net/minecraft/world/inventory/AbstractContainerMenu.java
 @@ -67,6 +67,9 @@ public abstract class AbstractContainerMenu {
