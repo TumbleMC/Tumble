@@ -5,7 +5,7 @@ Subject: [PATCH] Tumble: Rebrand server
 
 
 diff --git a/src/main/java/com/destroystokyo/paper/Metrics.java b/src/main/java/com/destroystokyo/paper/Metrics.java
-index ce97076bd642bff22c9fc10212e19f81327d7c5a..ad5db5bc549e43166d8bf556578be6a273122cf4 100644
+index ce97076bd642bff22c9fc10212e19f81327d7c5a..554085786f16813a4224787ebeeb9d8e1ed09b5d 100644
 --- a/src/main/java/com/destroystokyo/paper/Metrics.java
 +++ b/src/main/java/com/destroystokyo/paper/Metrics.java
 @@ -593,7 +593,7 @@ public class Metrics {
@@ -13,7 +13,7 @@ index ce97076bd642bff22c9fc10212e19f81327d7c5a..ad5db5bc549e43166d8bf556578be6a2
              // Only start Metrics, if it's enabled in the config
              if (config.getBoolean("enabled", true)) {
 -                Metrics metrics = new Metrics("Lophine", serverUUID, logFailedRequests, Bukkit.getLogger()); // Folia - we have our own bstats page // Lophine
-+                Metrics metrics = new Metrics("Tumble", serverUUID, logFailedRequests, Bukkit.getLogger());
++                Metrics metrics = new Metrics("Tumble", serverUUID, logFailedRequests, Bukkit.getLogger()); // Folia - we have our own bstats page // Lophine // Tumble
  
                  metrics.addCustomChart(new Metrics.SimplePie("minecraft_version", () -> {
                      String minecraftVersion = Bukkit.getVersion();
@@ -22,17 +22,17 @@ index ce97076bd642bff22c9fc10212e19f81327d7c5a..ad5db5bc549e43166d8bf556578be6a2
                  if (implVersion != null) {
                      final String buildOrHash = implVersion.substring(implVersion.lastIndexOf('-') + 1);
 -                    paperVersion = "git-Lophine-%s-%s".formatted(Bukkit.getServer().getMinecraftVersion(), buildOrHash); // Folia - we have our own bstats page // Lophine - Rebrand to Lophine
-+                    paperVersion = "git-Tumble-%s-%s".formatted(Bukkit.getServer().getMinecraftVersion(), buildOrHash);
++                    paperVersion = "git-Tumble-%s-%s".formatted(Bukkit.getServer().getMinecraftVersion(), buildOrHash); // Folia - we have our own bstats page // Lophine - Rebrand to Lophine //Tumble
                  } else {
                      paperVersion = "unknown";
                  }
 -                metrics.addCustomChart(new Metrics.SimplePie("lophine_version", () -> paperVersion)); // Folia - we have our own bstats page // Lophine
-+                metrics.addCustomChart(new Metrics.SimplePie("tumble_version", () -> paperVersion));
++                metrics.addCustomChart(new Metrics.SimplePie("tumble_version", () -> paperVersion)); // Folia - we have our own bstats page // Lophine //Tumble
  
                  metrics.addCustomChart(new Metrics.DrilldownPie("java_version", () -> {
                      Map<String, Map<String, Integer>> map = new HashMap<>();
 diff --git a/src/main/java/com/destroystokyo/paper/PaperVersionFetcher.java b/src/main/java/com/destroystokyo/paper/PaperVersionFetcher.java
-index 37ca11405d4f77e3acf7fc3c175d1f9ced8f0f20..438605ee6a204a8ab21c4ca4adb9ecea73c14f33 100644
+index 6012e946aff0fae423e48087b7c391f8e50455bf..490588d5a719fb6e46678f70dfe0eb537ffa6206 100644
 --- a/src/main/java/com/destroystokyo/paper/PaperVersionFetcher.java
 +++ b/src/main/java/com/destroystokyo/paper/PaperVersionFetcher.java
 @@ -40,8 +40,8 @@ public class PaperVersionFetcher implements VersionFetcher {
@@ -41,10 +41,10 @@ index 37ca11405d4f77e3acf7fc3c175d1f9ced8f0f20..438605ee6a204a8ab21c4ca4adb9ecea
      private static final int DISTANCE_UNKNOWN = -2;
 -    private static final String DOWNLOAD_PAGE = "https://github.com/LophineLabs/Lophine"; // Lophine
 -    private static final String REPOSITORY = "LophineLabs/Lophine"; // Lophine
-+    private static final String DOWNLOAD_PAGE = "https://github.com/TumbleMC/Tumble"; // Tumble
-+    private static final String REPOSITORY = "TumbleMC/Tumble"; // Tumble
++    private static final String DOWNLOAD_PAGE = "https://github.com/TumbleMC/Tumble"; // Lophine // Tumble
++    private static final String REPOSITORY = "TumbleMC/Tumble"; // Lophine // Tumble
      private static final ServerBuildInfo BUILD_INFO = ServerBuildInfo.buildInfo();
-     private static final String USER_AGENT = BUILD_INFO.brandName() + "/" + BUILD_INFO.asString(VERSION_SIMPLE) + " (https://papermc.io)";
+     private static final String USER_AGENT = BUILD_INFO.brandName() + "/" + BUILD_INFO.asString(VERSION_SIMPLE) + " (" + DOWNLOAD_PAGE + ")";
      private static final Gson GSON = new Gson();
 @@ -54,7 +54,9 @@ public class PaperVersionFetcher implements VersionFetcher {
      @Override
@@ -57,7 +57,7 @@ index 37ca11405d4f77e3acf7fc3c175d1f9ced8f0f20..438605ee6a204a8ab21c4ca4adb9ecea
              updateMessage = text("You are running a development version without access to version information", color(0xFF5300));
          } else {
              updateMessage = getUpdateStatusMessage();
-@@ -65,6 +67,11 @@ public class PaperVersionFetcher implements VersionFetcher {
+@@ -65,6 +67,10 @@ public class PaperVersionFetcher implements VersionFetcher {
      }
  
      public static void getUpdateStatusStartupMessage() {
@@ -65,12 +65,11 @@ index 37ca11405d4f77e3acf7fc3c175d1f9ced8f0f20..438605ee6a204a8ab21c4ca4adb9ecea
 +            COMPONENT_LOGGER.info(text("Tumble update checks are currently disabled"));
 +            return;
 +        }
-+
          int distance = DISTANCE_ERROR;
  
          final OptionalInt buildNumber = BUILD_INFO.buildNumber();
 diff --git a/src/main/java/io/papermc/paper/ServerBuildInfoImpl.java b/src/main/java/io/papermc/paper/ServerBuildInfoImpl.java
-index 883cb95cb4ef72e40af7073f76fc2f3219a51127..3d31c0d64853e8bb83c2800aeecacb590a9994b5 100644
+index 883cb95cb4ef72e40af7073f76fc2f3219a51127..f21a1dcd2a5686e7cdcc3cb202f28b4f7ceafeb7 100644
 --- a/src/main/java/io/papermc/paper/ServerBuildInfoImpl.java
 +++ b/src/main/java/io/papermc/paper/ServerBuildInfoImpl.java
 @@ -31,7 +31,7 @@ public record ServerBuildInfoImpl(
@@ -78,7 +77,7 @@ index 883cb95cb4ef72e40af7073f76fc2f3219a51127..3d31c0d64853e8bb83c2800aeecacb59
  
      private static final String BRAND_PAPER_NAME = "Paper";
 -    private static final String BRAND_LOPHINE_NAME = "Lophine"; // Lophine - Rebrand to Lophine
-+    private static final String BRAND_TUMBLE_NAME = "Tumble";
++    private static final String BRAND_TUMBLE_NAME = "Tumble"; // Tumble
  
      private static final String BUILD_DEV = "DEV";
  
@@ -87,10 +86,10 @@ index 883cb95cb4ef72e40af7073f76fc2f3219a51127..3d31c0d64853e8bb83c2800aeecacb59
              getManifestAttribute(manifest, ATTRIBUTE_BRAND_ID)
                  .map(Key::key)
 -                .orElse(BRAND_LOPHINE_ID), // Folia // Lophine
-+                .orElse(BRAND_TUMBLE_ID),
++                .orElse(BRAND_TUMBLE_ID), // Folia // Tumble
              getManifestAttribute(manifest, ATTRIBUTE_BRAND_NAME)
 -                .orElse(BRAND_LOPHINE_NAME), // Folia // Lophine
-+                .orElse(BRAND_TUMBLE_NAME),
++                .orElse(BRAND_TUMBLE_NAME), // Folia // Tumble
              SharedConstants.getCurrentVersion().id(),
              SharedConstants.getCurrentVersion().name(),
              getManifestAttribute(manifest, ATTRIBUTE_BUILD_NUMBER)
@@ -99,40 +98,62 @@ index 883cb95cb4ef72e40af7073f76fc2f3219a51127..3d31c0d64853e8bb83c2800aeecacb59
      @Override
      public boolean isBrandCompatible(final @NotNull Key brandId) {
 -        return brandId.equals(this.brandId) || brandId.equals(BRAND_PAPER_ID) || brandId.equals(BRAND_FOLIA_ID) || brandId.equals(BRAND_LOPHINE_ID); // Lophine
-+        return brandId.equals(this.brandId) || brandId.equals(BRAND_PAPER_ID) || brandId.equals(BRAND_FOLIA_ID) || brandId.equals(BRAND_LOPHINE_ID) || brandId.equals(BRAND_TUMBLE_ID); //Tumble
++        return brandId.equals(this.brandId) || brandId.equals(BRAND_PAPER_ID) || brandId.equals(BRAND_FOLIA_ID) || brandId.equals(BRAND_LOPHINE_ID) || brandId.equals(BRAND_TUMBLE_ID); // Tumble
      }
  
      @Override
 diff --git a/src/main/java/org/spigotmc/WatchdogThread.java b/src/main/java/org/spigotmc/WatchdogThread.java
-index f5462b42c8231a5cf58a24e5fc5dc77bd550eb0a..e84568c5be6a325e8f799de88f266ed83d4eba74 100644
+index 3c8f5c984d0dff86bbd969ad2a3d652ac481cbdf..474353a9704f51d23f13191a69a9118a27e63008 100644
 --- a/src/main/java/org/spigotmc/WatchdogThread.java
 +++ b/src/main/java/org/spigotmc/WatchdogThread.java
-@@ -80,8 +80,8 @@ public class WatchdogThread extends ca.spottedleaf.moonrise.common.util.TickThre
+@@ -25,7 +25,7 @@ public class WatchdogThread extends ca.spottedleaf.moonrise.common.util.TickThre
+     private volatile boolean stopping;
+ 
+     private WatchdogThread(long timeoutTime, boolean restart) {
+-        super("Lophine Server Watchdog Thread");
++        super("Tumble Server Watchdog Thread");
+         this.timeoutTime = timeoutTime;
+         this.restart = restart;
+         this.earlyWarningEvery = Math.min(GlobalConfiguration.get().watchdog.earlyWarningEvery, timeoutTime);
+@@ -75,14 +75,14 @@ public class WatchdogThread extends ca.spottedleaf.moonrise.common.util.TickThre
+                 this.lastEarlyWarning = currentTime;
+                 if (isLongTimeout) {
+                     logger.log(Level.SEVERE, "------------------------------");
+-                    logger.log(Level.SEVERE, "The Lophine watchdog detected that the server has stopped responding.");
++                    logger.log(Level.SEVERE, "The Tumble watchdog detected that the server has stopped responding.");
+                     logger.log(Level.SEVERE, "If you see a plugin in the Server thread dump below, then please report it to that author");
                      logger.log(Level.SEVERE, "\t *Especially* if it looks like HTTP or MySQL operations are occurring");
                      logger.log(Level.SEVERE, "If you see a world save or edit, then it means you did far more than your server can handle at once");
                      logger.log(Level.SEVERE, "\t If this is the case, consider increasing timeout-time in spigot.yml but note that this will replace the crash with LARGE lag spikes");
--                    logger.log(Level.SEVERE, "DO NOT REPORT THIS TO PAPER!");
--                    logger.log(Level.SEVERE, "If you are unsure or still think this is a Lophine bug, please report this to https://github.com/LophineLabs/Lophine/issues");
-+                    logger.log(Level.SEVERE, "DO NOT REPORT THIS TO TUMBLE!");
-+                    logger.log(Level.SEVERE, "If you are unsure or still think this is a Tumble bug, report it at https://github.com/TumbleMC/Tumble/issues");
+-                    logger.log(Level.SEVERE, "If the thread dump points to a Lophine issue, report it to https://github.com/LophineLabs/Lophine/issues");
++                    logger.log(Level.SEVERE, "If the thread dump points to a Tumble issue, report it to https://github.com/TumbleMC/Tumble/issues");
                      logger.log(Level.SEVERE, "Be sure to include ALL relevant console errors and Minecraft crash reports");
-                     logger.log(Level.SEVERE, "Server version: " + Bukkit.getServer().getVersion());
+-                    logger.log(Level.SEVERE, "Lophine server version: " + Bukkit.getServer().getVersion());
++                    logger.log(Level.SEVERE, "Tumble server version: " + Bukkit.getServer().getVersion());
  
-@@ -103,7 +103,7 @@ public class WatchdogThread extends ca.spottedleaf.moonrise.common.util.TickThre
+                     if (net.minecraft.world.level.Level.lastPhysicsProblem != null) {
+                         logger.log(Level.SEVERE, "------------------------------");
+@@ -102,12 +102,12 @@ public class WatchdogThread extends ca.spottedleaf.moonrise.common.util.TickThre
                      }
                      // Paper end
                  } else {
--                    logger.log(Level.SEVERE, "--- DO NOT REPORT THIS TO PAPER - THIS IS NOT A BUG OR A CRASH  - " + Bukkit.getServer().getVersion() + " ---");
-+                    logger.log(Level.SEVERE, "--- DO NOT REPORT THIS TO TUMBLE - THIS IS NOT A BUG OR A CRASH  - " + Bukkit.getServer().getVersion() + " ---");
+-                    logger.log(Level.SEVERE, "--- Lophine watchdog early warning - " + Bukkit.getServer().getVersion() + " ---");
++                    logger.log(Level.SEVERE, "--- Tumble watchdog early warning - " + Bukkit.getServer().getVersion() + " ---");
                      logger.log(Level.SEVERE, "The server has not responded for " + (currentTime - lastTick) / 1000 + " seconds! Creating thread dump");
                  }
                  // Paper end - Different message for short timeout
-@@ -121,7 +121,7 @@ public class WatchdogThread extends ca.spottedleaf.moonrise.common.util.TickThre
+                 logger.log(Level.SEVERE, "------------------------------");
+-                logger.log(Level.SEVERE, "Server thread dump (check for plugin code before reporting a Lophine issue):");
++                logger.log(Level.SEVERE, "Server thread dump (check for plugin code before reporting a Tumble issue):");
+                 FeatureHooks.dumpAllChunkLoadInfo(MinecraftServer.getServer(), isLongTimeout); // Paper - log detailed tick information
+                 WatchdogThread.dumpThread(ManagementFactory.getThreadMXBean().getThreadInfo(MinecraftServer.getServer().getRunningThread().threadId(), Integer.MAX_VALUE), logger);
+                 logger.log(Level.SEVERE, "------------------------------");
+@@ -120,7 +120,7 @@ public class WatchdogThread extends ca.spottedleaf.moonrise.common.util.TickThre
                          WatchdogThread.dumpThread(thread, logger);
                      }
                  } else {
--                    logger.log(Level.SEVERE, "--- DO NOT REPORT THIS TO PAPER - THIS IS NOT A BUG OR A CRASH ---");
-+                    logger.log(Level.SEVERE, "--- DO NOT REPORT THIS TO TUMBLE - THIS IS NOT A BUG OR A CRASH ---");
+-                    logger.log(Level.SEVERE, "--- End of Lophine watchdog early warning ---");
++                    logger.log(Level.SEVERE, "--- End of Tumble watchdog early warning ---");
                  }
  
                  logger.log(Level.SEVERE, "------------------------------");
