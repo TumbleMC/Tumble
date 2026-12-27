@@ -5,10 +5,10 @@ Subject: [PATCH] Allow higher anvil level costs
 
 
 diff --git a/net/minecraft/server/level/ServerPlayer.java b/net/minecraft/server/level/ServerPlayer.java
-index 25e0c8d301dd6663b195e554374cdb78d85e49f0..d5949360f331c95bf17b7d4e9369f14a54e95ce7 100644
+index 98888722760498e78b6d6e8a1d62800584bb5333..4621b2862697bd6c597a43d6244c274fbe75a113 100644
 --- a/net/minecraft/server/level/ServerPlayer.java
 +++ b/net/minecraft/server/level/ServerPlayer.java
-@@ -3215,7 +3215,19 @@ public class ServerPlayer extends Player implements ca.spottedleaf.moonrise.patc
+@@ -3229,7 +3229,19 @@ public class ServerPlayer extends Player implements ca.spottedleaf.moonrise.patc
      @Override
      public void onUpdateAbilities() {
          if (this.connection != null) {
