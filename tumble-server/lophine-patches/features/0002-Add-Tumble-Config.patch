@@ -5,10 +5,10 @@ Subject: [PATCH] Add Tumble Config
 
 
 diff --git a/src/main/java/me/earthme/luminol/config/ConfigManager.java b/src/main/java/me/earthme/luminol/config/ConfigManager.java
-index 0e3d822249584c963cfcbdf9536520b218b04b6f..a4b38d447ffa531f060a3fd9b40fcdbdfd5156ef 100644
+index ddc4a024da6e806d77048ee279efe80fd638a050..3f728cd9e314966d2bd80a41626f4848a5cbe26c 100644
 --- a/src/main/java/me/earthme/luminol/config/ConfigManager.java
 +++ b/src/main/java/me/earthme/luminol/config/ConfigManager.java
-@@ -44,6 +44,7 @@ public class ConfigManager {
+@@ -64,6 +64,7 @@ public class ConfigManager {
                  false
          ));
          // Lophine end - add carpet config

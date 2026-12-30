@@ -5,7 +5,7 @@ Subject: [PATCH] Remove System Chat Message
 
 
 diff --git a/net/minecraft/server/MinecraftServer.java b/net/minecraft/server/MinecraftServer.java
-index 1f1ba7cd43f5b3caaadf5646584353f7d1477a4e..ef8ce5813c8d7a4463bd083fadb1ff8b07eb7340 100644
+index 27cfd8cd7b0a746b94b4e92ed7dcbd8b603c9771..299c170c6ef26211d970f841cee49aca46bd2949 100644
 --- a/net/minecraft/server/MinecraftServer.java
 +++ b/net/minecraft/server/MinecraftServer.java
 @@ -2252,9 +2252,10 @@ public abstract class MinecraftServer extends ReentrantBlockableEventLoop<TickTa
